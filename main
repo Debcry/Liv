@@ -1,0 +1,394 @@
+# Define o ramo principal como 'main'
+git branch -M main
+
+# Liga o teu PC ao servidor do GitHub (substitui pelo teu link)
+git remote add origin https://github.com/TEU_UTILIZADOR/NOME_DO_REPO.git
+
+# Envia o código para o servidor
+git push -u origin main
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liv - Débora C F</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #007bff;
+            --danger: #dc3545;
+            --success: #28a745;
+            --whatsapp: #25d366;
+            --medical: #17a2b8;
+            --bg: #f8f9fa;
+            --text: #333;
+            --white: #ffffff;
+            --admin-bg: #343a40;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+            background: var(--bg); 
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+        }
+
+        header {
+            margin-bottom: 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        h1 { margin: 0; color: var(--primary); font-size: 32px; letter-spacing: -1px; }
+        .subtitle { color: #666; font-size: 14px; margin-top: 5px; }
+
+        .admin-trigger {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: none;
+            border: none;
+            color: #ddd;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .card { 
+            background: var(--white); 
+            border-radius: 20px; 
+            padding: 25px; 
+            margin-bottom: 20px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        h3 { margin-top: 0; font-size: 18px; color: #444; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+
+        .btn-grid {
+            display: grid;
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .btn { 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%; 
+            padding: 16px; 
+            border: none; 
+            border-radius: 12px; 
+            font-size: 16px; 
+            font-weight: 600;
+            cursor: pointer; 
+            transition: transform 0.2s, background-color 0.2s;
+            text-decoration: none;
+            box-sizing: border-box;
+        }
+
+        .btn:active { transform: scale(0.98); }
+        .btn-info { background-color: var(--primary); color: white; }
+        .btn-medical { background-color: var(--medical); color: white; }
+        .btn-sos { background-color: var(--danger); color: white; margin-top: 10px; }
+        
+        .action-btns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-call { background: var(--success); color: white; }
+        .btn-wa { background: var(--whatsapp); color: white; }
+
+        #display { 
+            margin-top: 0; 
+            padding: 20px; 
+            border-radius: 15px;
+            background: var(--white); 
+            display: none; 
+            text-align: left;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            animation: fadeIn 0.4s ease-out;
+            border-left: 8px solid var(--primary);
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .close-display {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #ccc;
+        }
+
+        #admin-panel {
+            display: none;
+            background: var(--admin-bg);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        #admin-panel input, #admin-panel textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: none;
+            box-sizing: border-box;
+        }
+
+        .btn-save { background: var(--success); color: white; margin-top: 10px; }
+        .btn-cancel { background: #666; color: white; margin-top: 5px; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #titulo { margin: 0 0 10px 0; color: var(--text); font-size: 20px; padding-right: 25px; }
+        #texto { margin: 0; line-height: 1.6; color: #555; }
+        
+        .guide-section {
+            background: #f1f3f5;
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        .guide-item {
+            margin-bottom: 12px;
+            border-bottom: 1px solid #dee2e6;
+            padding-bottom: 10px;
+        }
+
+        .guide-item:last-child { border: none; }
+
+        hr { border: 0; border-top: 1px solid #eee; margin: 20px 0; }
+
+        .footer-note {
+            margin-top: 20px;
+            font-size: 11px;
+            color: #777;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .footer-note strong { color: var(--primary); }
+
+        #panic-fab {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--danger);
+            color: white;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(220, 53, 69, 0.4);
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 1000;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(220, 53, 69, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); }
+        }
+    </style>
+</head>
+<body>
+
+    <button id="panic-fab" onclick="fazerLigacaoEmergencia()"><i class="fa-solid fa-phone-flip"></i></button>
+
+    <div class="container">
+        <header>
+            <h1>Liv <i class="fa-solid fa-mobile-screen-button"></i></h1>
+            <p class="subtitle">Conhecimento e Segurança na Palma da Mão</p>
+            <button class="admin-trigger" onclick="loginAdmin()"><i class="fa-solid fa-gears"></i></button>
+        </header>
+
+        <!-- Painel Admin -->
+        <div id="admin-panel" class="card">
+            <h3 style="color: white; border-color: #555;">Nova Informação</h3>
+            <input type="text" id="new-title" placeholder="Título">
+            <input type="text" id="new-icon" placeholder="Ícone FontAwesome (ex: fa-heart)">
+            <textarea id="new-content" rows="4" placeholder="Conteúdo"></textarea>
+            <button class="btn btn-save" onclick="salvarInfo()">Adicionar ao Menu</button>
+            <button class="btn btn-cancel" onclick="fecharAdmin()">Cancelar</button>
+        </div>
+
+        <!-- Menu Principal -->
+        <div class="card">
+            <h3><i class="fa-solid fa-book-open"></i> Menu de Conhecimento</h3>
+            <div id="menu-dinamico" class="btn-grid"></div>
+            
+            <button class="btn btn-medical" onclick="mostrarConteudo('primeiros_socorros')">
+                <i class="fa-solid fa-kit-medical"></i> Primeiros Socorros
+            </button>
+            
+            <hr>
+            
+            <h3><i class="fa-solid fa-circle-exclamation"></i> Emergência</h3>
+            <button class="btn btn-sos" onclick="mostrarConteudo('sos')">
+                <i class="fa-solid fa-truck-medical"></i> PEDIR SOCORRO AGORA
+            </button>
+        </div>
+
+        <!-- Área de Exibição -->
+        <div id="display">
+            <button class="close-display" onclick="fecharConteudo()">&times;</button>
+            <h4 id="titulo"></h4>
+            <div id="texto"></div>
+            <div id="extra-actions"></div>
+        </div>
+
+        <div class="footer-note">
+            Desenvolvido por: <strong>Débora C F</strong><br>
+            Projeto de Extensão EAD 2026 | Versão 16.0
+        </div>
+    </div>
+
+    <script>
+        const defaultContent = {
+            digital: { 
+                t: "Segurança Digital", 
+                i: "fa-shield-halved", 
+                d: `
+                <p>Proteja sua identidade e seu dinheiro:</p>
+                <div class="guide-section">
+                    <div class="guide-item"><strong>1. Senhas:</strong> Use senhas únicas e fortes.</div>
+                    <div class="guide-item"><strong>2. 2FA:</strong> Ative a verificação em duas etapas no WhatsApp e bancos.</div>
+                    <div class="guide-item"><strong>3. Desconfie:</strong> Bancos nunca pedem senhas ou transferências por telefone.</div>
+                </div>
+                ` 
+            },
+            financeira: { 
+                t: "Educação Financeira", 
+                i: "fa-coins", 
+                d: `
+                <p>Dicas rápidas para sua saúde financeira:</p>
+                <div class="guide-section">
+                    <div class="guide-item"><strong>Regra 50-30-20:</strong> 50% necessidades, 30% lazer, 20% futuro.</div>
+                    <div class="guide-item"><strong>Reserva:</strong> Guarde o equivalente a 3 meses de gastos.</div>
+                    <div class="guide-item"><strong>Dívidas:</strong> Evite o rotativo do cartão; os juros são os maiores do mercado.</div>
+                </div>` 
+            },
+            direitos: { 
+                t: "Cidadania Digital", 
+                i: "fa-scale-balanced", 
+                d: `<p>Conheça a LGPD e os seus direitos sobre os seus dados pessoais na internet. Você tem o direito de saber quem tem seus dados e para quê.</p>` 
+            },
+            primeiros_socorros: {
+                t: "Primeiros Socorros",
+                i: "fa-kit-medical",
+                d: `<p>Em caso de engasgo, realize a Manobra de Heimlich. Se houver desmaio, mantenha a pessoa deitada e eleve as pernas.</p>`,
+                isMedical: true
+            },
+            sos: { t: "⚠️ EMERGÊNCIA", i: "fa-truck-medical", d: "Canais de ajuda rápida.", isSOS: true }
+        };
+
+        let baseConhecimento = {};
+
+        window.onload = function() {
+            const saved = localStorage.getItem('pocket_data');
+            baseConhecimento = saved ? JSON.parse(saved) : defaultContent;
+            renderizarMenu();
+        };
+
+        function renderizarMenu() {
+            const menu = document.getElementById('menu-dinamico');
+            menu.innerHTML = "";
+            Object.keys(baseConhecimento).forEach(chave => {
+                if (chave === 'sos' || chave === 'primeiros_socorros') return;
+                const info = baseConhecimento[chave];
+                const btn = document.createElement('button');
+                btn.className = "btn btn-info";
+                btn.onclick = () => mostrarConteudo(chave);
+                btn.innerHTML = `<i class="fa-solid ${info.i || 'fa-info-circle'}"></i> ${info.t}`;
+                menu.appendChild(btn);
+            });
+        }
+
+        function mostrarConteudo(chave) {
+            const info = baseConhecimento[chave];
+            const display = document.getElementById('display');
+            const extra = document.getElementById('extra-actions');
+            
+            display.style.display = 'block';
+            document.getElementById('titulo').innerText = info.t;
+            document.getElementById('texto').innerHTML = info.d;
+            extra.innerHTML = ""; 
+
+            if(info.isSOS) {
+                display.style.borderLeftColor = 'var(--danger)';
+                document.getElementById('panic-fab').style.display = 'block';
+                extra.innerHTML = `
+                    <div class="action-btns">
+                        <button onclick="fazerLigacaoEmergencia()" class="btn btn-call">Ligar 190</button>
+                        <button onclick="enviarSocorroWhatsapp()" class="btn btn-wa">Enviar GPS</button>
+                    </div>
+                `;
+            } else if (info.isMedical) {
+                display.style.borderLeftColor = 'var(--medical)';
+                extra.innerHTML = `<div class="action-btns"><a href="tel:192" class="btn btn-medical">Ligar 192 (SAMU)</a></div>`;
+            } else {
+                display.style.borderLeftColor = 'var(--primary)';
+            }
+            display.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function fazerLigacaoEmergencia() {
+            if(confirm("Deseja ligar para a emergência?")) window.location.href = "tel:190";
+        }
+
+        function enviarSocorroWhatsapp() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition((pos) => {
+                    const msg = encodeURIComponent(`🚨 SOCORRO! Preciso de ajuda. Localização: https://www.google.com/maps?q=${pos.coords.latitude},${pos.coords.longitude}`);
+                    window.open(`https://wa.me/?text=${msg}`, '_blank');
+                });
+            }
+        }
+
+        function loginAdmin() {
+            if (prompt("Senha da Desenvolvedora:") === "1234") document.getElementById('admin-panel').style.display = 'block';
+        }
+
+        function fecharAdmin() { document.getElementById('admin-panel').style.display = 'none'; }
+
+        function salvarInfo() {
+            const t = document.getElementById('new-title').value;
+            const c = document.getElementById('new-content').value;
+            if (!t || !c) return;
+            baseConhecimento['item_' + Date.now()] = { t, i: 'fa-star', d: c };
+            localStorage.setItem('pocket_data', JSON.stringify(baseConhecimento));
+            renderizarMenu();
+            fecharAdmin();
+        }
+
+        function fecharConteudo() { document.getElementById('display').style.display = 'none'; }
+    </script>
+</body>
+</html>
